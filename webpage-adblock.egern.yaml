@@ -1,0 +1,134 @@
+name: WebPage 去广告
+description: 网页去广告：PornHub、MissAV、百度、Hanime1、E-Hentai。由 your98k/Rule-Hub 的 Stash WebPage 覆盖转换而来（RuCu6 原版插件已下架）。需开启 MITM 并信任 Egern 证书。
+author: your98k (转换：Muse)
+homepage: https://github.com/your98k/Rule-Hub
+icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Alook.png
+rules:
+- domain_suffix:
+    match: creative.myavlive.com
+    policy: REJECT
+- domain_suffix:
+    match: trackwilltrk.com
+    policy: REJECT
+- domain_suffix:
+    match: tsyndicate.com
+    policy: REJECT
+- domain_suffix:
+    match: jads.co
+    policy: REJECT
+- domain_suffix:
+    match: juicyads.com
+    policy: REJECT
+- domain_suffix:
+    match: mnaspm.com
+    policy: REJECT
+url_rewrites:
+- match: ^https://asserts\.avple\.tv/file/avple-images/ad\.js
+  location: http://reject/
+- match: ^https://cn\.pornhub\.com/_xa/ads
+  location: http://reject-dict/
+- match: ^https://cn\.pornhub\.com/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+).*
+  location: https://cn.pornhub.com/view_video.php?viewkey=$1
+  status_code: 302
+body_rewrites:
+- response_regex:
+    match: ^https://(?:www|m)\.baidu\.com(?:/|/\?(?:tn=&)?from=\d+\w)?$
+    find: </head>
+    replace: <style>#s_wrap,#s_main,#bottom_layer,.s-hotsearch-wrapper,#s-hotsearch-wrapper,.news-wrapper,#page-copyright,.callicon-wrap,#index-card,.blank-frame,.rec-wrapper,#water-container,.c-recomm-wrap,.ecom-ad-wrapper,.ec_ad_results,[data-module="feed"],[data-module="hot"]{display:none!important}</style></head>
+- response_regex:
+    match: ^https://zhidao\.baidu\.com/(?:question|index|\?fr|\?word)
+    find: <head>
+    replace: <head><style>.ec_ad_results,.ad-icon,.wpbyuwfarr-ecom-ads,div[class*=fc-][tplid],.w-question-list[data-sign],.ec-ad{display:none!important}</style>
+- response_regex:
+    match: ^https://missav\.(?:ai|fans|ws)/(?!favicon)(?!(?:build|fonts|img|js|api|cdn-cgi)/).
+    find: <script[^>]*tsyndicate\.com[^>]*>[\s\S]*?</script>
+    replace: <!---->
+- response_regex:
+    match: ^https://missav\.(?:ai|fans|ws)/(?!favicon)(?!(?:build|fonts|img|js|api|cdn-cgi)/).
+    find: <script[^>]*>[^<]*(?:TSOutstreamVideo|htmlAds)[^<]*</script>
+    replace: <!---->
+- response_regex:
+    match: ^https://missav\.(?:ai|fans|ws)/(?!favicon)(?!(?:build|fonts|img|js|api|cdn-cgi)/).
+    find: </head>
+    replace: '<style>.lg\:block,.lg\:hidden,a[href*="//bit.ly/"],div[x-init*="#genki-counter''"],div:has(a[href*="go.myavlive.com"]),[x-show$="video_details''"]>div>ul,div[style*="width: 300px; height:
+      250px;"],.relative>div[x-init*="campaignId=under_player"],div[x-show^=recommendItems]~div[class]:has(>div>div.mx-auto>div.flex>a[rel^=sponsored]),div>a[href^="https://missav"][href$="/vip"],div>a[href*="myavlive.com"],div.space-y-6.mb-6{display:none!important}</style><script>(()=>{document.addEventListener("ready",()=>{window.open=()=>{};((p)=>{if(p)window.player.pause=()=>{document.hasFocus()&&p()}})(window.player?.pause)})})();</script></head>'
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <style>body\.blurredAVModal\{[^<]*?</style>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <style>\s*#ageDisclaimerOverlay,#ageVerificationOverlay\{[\s\S]*?</style>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: \b(?:blurredAVModal|is-blurred)\b
+    replace: ph-unblurred
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <div\s+id="ageDisclaimerOverlay"[^>]*></div>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: \binitModal\(\);
+    replace: void(0);
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <script\b[^>]*>\s*var\s+tjPreloadAds\s*=[\s\S]*?</script>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <script\b[^>]*>\s*var\s+tjEmbeddedAdsDuration\s*=[\s\S]*?</script>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <script\b[^>]*\bsrc="[^"]*trafficjunky[^"]*"[^>]*>\s*</script>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: <ins\b[^>]*\badsbytrafficjunky\b[^>]*>[\s\S]*?</ins>
+    replace: <!---->
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: (["\x27\s])js-popUnder(["\x27\s])
+    replace: $1js-noop$2
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: (["\x27\s])js-pop(["\x27\s])
+    replace: $1js-noop$2
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: '"adRollGlobalConfig":\[(?:[^\[\]{}]|\[[^\]]*\]|\{[^{}]*\})*\]'
+    replace: '"adRollGlobalConfig":[]'
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: ("adOutstreamGlobalConfig":\{(?:[^{}]|\[[^\]]*\])*"json":")[^"]*(")
+    replace: $1$2
+- response_regex:
+    match: ^https://cn\.pornhub\.com/(?!.*(?:_xa/|cdn-cgi/|\.(?:js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?|mp4|m3u8|ts|json)(?:\?|$)))
+    find: </head>
+    replace: <style>#ageDisclaimerOverlay,#ageVerificationOverlay,#js-ageDisclaimerModal,.ageDisclaimer,ins.adsbytrafficjunky,div.rdisc5k,div.rdisc5aa,div.watchpageAd,li.rdisc5,li.js-nativeTjMob,.abovePlayerButtons,.abovePlayerButtonsWrapper,div.trendingPillsTitle,.relatedSearchTermsWrapper,.adsRemoveButtonWrapper,.gtm-event-header-paidtabs{display:none!important}body.blurredAVModal,body.is-blurred{filter:none!important;opacity:1!important}div.tabWrapper>.tabFilterWrapper,.tabFilterWrapper{position:static!important}</style></head>
+scriptings:
+- http_response:
+    name: webpage_hanime
+    match: ^https://hanime1\.me/(?!(favicon|css|js|cdn-cgi|load))
+    script_url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/webpage.hanime.js
+    body_required: true
+- http_response:
+    name: webpage_ehentai
+    match: ^https://e-hentai\.org/g/
+    script_url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/webpage.ehentai.js
+    body_required: true
+mitm:
+  hostnames:
+  - '*.pornhub.com'
+  - asserts.avple.tv
+  - missav.ai
+  - missav.fans
+  - missav.ws
+  - hanime1.me
+  - e-hentai.org
+  - exhentai.org
+  - www.baidu.com
+  - m.baidu.com
+  - zhidao.baidu.com
